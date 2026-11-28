@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tetra.submap",
+  "name": "Keybind mode",
+  "version": "1.0.0",
+  "author": "josh",
+  "description": "Shows the active Hyprland submap (keybind mode), hidden in the default keymap",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Submap.qml"
+  },
+  "barWidget": {
+    "displayName": "Keybind mode",
+    "description": "Shows the active Hyprland submap",
+    "category": "Compositor",
+    "allowMultiple": false
+  }
+}

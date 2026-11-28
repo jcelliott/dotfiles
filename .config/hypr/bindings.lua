@@ -68,7 +68,7 @@ hl.unbind("SUPER + CTRL + H")
 o.bind("SUPER + ALT + ESCAPE", "Lock system", "omarchy-system-lock")
 
 -- Resize mode: SUPER+; enters, h/l narrower/wider, k/j shorter/taller,
--- SHIFT for bigger steps, CTRL for finer ones, ESCAPE or RETURN leaves. Shown in the bar by josh.submap.
+-- SHIFT for bigger steps, CTRL for finer ones, ESCAPE or RETURN leaves. Shown in the bar by tetra.submap.
 local function resize_by(x, y)
   return hl.dsp.window.resize({ x = x, y = y, relative = true })
 end
@@ -147,7 +147,7 @@ o.bind("SUPER + W", "Close tab", app_shortcut("W"))
 o.bind("SUPER + Q", "Close window", hl.dsp.window.close())
 
 -- Leader mode: SUPER+, then one key. Drops back to normal after any key;
--- unmapped keys just exit. Shown in the bar by josh.submap.
+-- unmapped keys just exit. Shown in the bar by tetra.submap.
 -- In the scrolling layout, s stacks the next column's window under this one (consume)
 -- and e un-stacks the bottom window back out (expel); togglesplit is dwindle-only.
 local function split_or_consume()
@@ -178,7 +178,7 @@ o.bind("SUPER + comma", "Leader mode", hl.dsp.submap("leader"))
 o.bind("CTRL + ALT + SHIFT + SUPER + H", "Deskflow: switch left", "/home/josh/tmp/deskflow-hotkeys/deskflow-switch left")
 o.bind("CTRL + ALT + SHIFT + SUPER + L", "Deskflow: switch right", "/home/josh/tmp/deskflow-hotkeys/deskflow-switch right")
 -- Hyper+P toggles Deskflow's lock to the current screen (on a Mac it's a Deskflow hotkey).
--- Shown in the bar by josh.cursorlock.
+-- Shown in the bar by tetra.cursorlock.
 o.bind("CTRL + ALT + SHIFT + SUPER + P", "Deskflow: lock cursor to screen", "/home/josh/tmp/deskflow-hotkeys/deskflow-lock-toggle")
 
 -- Hyper+1..0 switch workspaces too, alongside SUPER+1..0 (trial: keep whichever feels better).

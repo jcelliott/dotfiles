@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tetra.cursorlock",
+  "name": "Deskflow cursor lock",
+  "version": "1.0.0",
+  "author": "josh",
+  "description": "Shows when Deskflow has the cursor locked to its current screen, hidden otherwise",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "CursorLock.qml"
+  },
+  "barWidget": {
+    "displayName": "Deskflow cursor lock",
+    "description": "Shows when Deskflow has the cursor locked to its current screen",
+    "category": "System",
+    "allowMultiple": false
+  }
+}
