@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Tetra for bat and delta: the syntax colours of Tetra's Neovim theme
+  (NEOVIM_HIGHLIGHTS in ~/.config/omarchy/tetra/generate), given as terminal
+  palette slots instead of hex, so it follows whichever variant the terminal
+  wears. bat and delta read a colour #RR000000 (alpha 00) as palette slot RR,
+  and #00000001 as the terminal's default colour.
+
+  Slots 16 (orange), 17 (brown) and 20 (dark foreground) are Tetra's extras,
+  as ~/.config/omarchy/themed/foot.ini.tpl and the Ghostty themes set them.
+  Three Neovim roles have no slot and take the nearest one: special (escapes,
+  punctuation) uses dark foreground, operator uses orange, tag uses bright blue.
+  Accent uses brown, which sits close to it.
+
+  After editing, rebuild bat's theme cache (see `bat cache -h`).
+-->
+<plist version="1.0">
+<dict>
+	<key>name</key><string>Tetra</string>
+	<key>settings</key>
+	<array>
+		<dict>
+			<key>settings</key>
+			<dict>
+				<key>background</key><string>#00000001</string>
+				<key>foreground</key><string>#00000001</string>
+				<key>caret</key><string>#00000001</string>
+				<key>gutterForeground</key><string>#08000000</string>
+				<key>lineHighlight</key><string>#12000000</string>
+				<key>selection</key><string>#13000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Comment</string>
+			<key>scope</key><string>comment, punctuation.definition.comment</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#08000000</string>
+				<key>fontStyle</key><string>italic</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>String</string>
+			<key>scope</key><string>string, punctuation.definition.string, comment.block.documentation, comment.block.documentation punctuation.definition.comment</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0A000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Regexp</string>
+			<key>scope</key><string>string.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0E000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Escape</string>
+			<key>scope</key><string>constant.character.escape</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#14000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Constant</string>
+			<key>scope</key><string>constant.numeric, constant.language, constant.character, constant.other, support.constant</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0D000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Keyword</string>
+			<key>scope</key><string>keyword, storage, storage.type, storage.modifier, keyword.control</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#10000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Operator</string>
+			<key>scope</key><string>keyword.operator</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#10000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Exception</string>
+			<key>scope</key><string>keyword.control.exception, keyword.control.trycatch</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#09000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Function</string>
+			<key>scope</key><string>entity.name.function, support.function, meta.function-call variable.function, variable.function</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0B000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Macro</string>
+			<key>scope</key><string>meta.preprocessor, entity.name.function.preprocessor, entity.name.function.macro, support.function.macro, meta.annotation, entity.name.function.decorator, punctuation.definition.annotation</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#11000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Type</string>
+			<key>scope</key><string>entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.interface, entity.name.trait, support.type, support.class, entity.other.inherited-class, storage.type.primitive, storage.type.builtin</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0C000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Module</string>
+			<key>scope</key><string>entity.name.namespace, entity.name.module, support.module, meta.import entity.name</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0B000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Builtin variable</string>
+			<key>scope</key><string>variable.language</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0B000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Member</string>
+			<key>scope</key><string>variable.other.member, variable.other.property, variable.other.object.property, meta.property-name, support.type.property-name, entity.name.tag.yaml, entity.name.key, meta.mapping.key string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0C000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Constructor</string>
+			<key>scope</key><string>entity.name.function.constructor, meta.class.instance.constructor</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#11000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Punctuation</string>
+			<key>scope</key><string>punctuation, meta.brace, meta.delimiter</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#14000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Tag</string>
+			<key>scope</key><string>entity.name.tag</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#10000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Attribute</string>
+			<key>scope</key><string>entity.other.attribute-name</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0C000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Heading</string>
+			<key>scope</key><string>markup.heading, entity.name.section, markup.heading punctuation.definition.heading</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#10000000</string>
+				<key>fontStyle</key><string>bold</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Bold</string>
+			<key>scope</key><string>markup.bold</string>
+			<key>settings</key>
+			<dict>
+				<key>fontStyle</key><string>bold</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Italic</string>
+			<key>scope</key><string>markup.italic</string>
+			<key>settings</key>
+			<dict>
+				<key>fontStyle</key><string>italic</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Link</string>
+			<key>scope</key><string>markup.underline.link, string.other.link, meta.link</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0C000000</string>
+				<key>fontStyle</key><string>underline</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Code</string>
+			<key>scope</key><string>markup.raw, markup.inline.raw</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0A000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Quote</string>
+			<key>scope</key><string>markup.quote</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#08000000</string>
+				<key>fontStyle</key><string>italic</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Inserted</string>
+			<key>scope</key><string>markup.inserted, meta.diff.header.to-file, punctuation.definition.inserted</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0A000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Deleted</string>
+			<key>scope</key><string>markup.deleted, meta.diff.header.from-file, punctuation.definition.deleted</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#09000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Changed</string>
+			<key>scope</key><string>markup.changed, punctuation.definition.changed</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#0D000000</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff range</string>
+			<key>scope</key><string>meta.diff.range, meta.diff.header</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#08000000</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

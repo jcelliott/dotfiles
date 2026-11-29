@@ -36,9 +36,8 @@
 
 [delta]
 	navigate = true    # use n and N to move between diff sections
-	light = false      # set to true if you're in a terminal w/ a light background color (e.g. the default macOS terminal)
-	syntax-theme = base16
-	true-color = never # this is needed for VSCode's integrated terminal to render correctly
+	syntax-theme = tetra  # ~/.config/bat/themes/tetra.tmTheme; light or dark diff colours are detected from the terminal
+	true-color = always   # COLORTERM rarely survives SSH; in 256 colours the added-line background lands on palette 22, which Tetra redefines
 
 [github]
 	user = jcelliott

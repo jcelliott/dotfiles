@@ -1,0 +1,3 @@
+# Tetra syntax colours in the terminal palette (themes/tetra.tmTheme)
+--theme=tetra
+--italic-text=always
