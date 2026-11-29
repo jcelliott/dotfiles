@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Builds tetra.json, a Zed theme family with Tetra Dark, Mirage and Light.
+
+The UI colours come from Omazed's generator (omazed-generator.sh, from the
+omazed package), the same mapping Omarchy's Zed theme uses, run on each
+variant's colors.toml. Syntax and git colours are then replaced with Tetra's
+own, as Tetra's Neovim theme has them (NEOVIM_HIGHLIGHTS and roles() in
+../generate).
+
+Usage: build [OUT.json]   (default: ~/.config/zed/themes/tetra.json)
+Run it again after regenerating the themes and commit tetra.json: Omazed is
+Linux-only, so the Macs take the built file from dotfiles.
+"""
+import json, os, runpy, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+THEMES = os.path.expanduser('~/.config/omarchy/themes')
+OMAZED = '/usr/bin/omazed-generator.sh'
+OMAZED_TEMPLATE = '/usr/bin/omazed-theme.tpl'
+
+
+def syntax(c, r):
+    def s(colour, style=None, weight=None):
+        return {'color': colour, 'font_style': style, 'font_weight': weight}
+    return {
+        'attribute': s(c['bright_blue']), 'boolean': s(c['bright_magenta']),
+        'comment': s(c['muted'], 'italic'), 'comment.doc': s(c['muted'], 'italic'),
+        'constant': s(c['bright_magenta']), 'constructor': s(c['accent']),
+        'embedded': s(c['foreground']), 'emphasis': s(None, 'italic'),
+        'emphasis.strong': s(None, None, 700), 'enum': s(c['bright_blue']),
+        'function': s(c['bright_yellow']), 'hint': s(c['bright_cyan']),
+        'keyword': s(c['orange']), 'label': s(c['orange']),
+        'link_text': s(r['tag']), 'link_uri': s(r['tag']),
+        'number': s(c['bright_magenta']), 'operator': s(r['operator']),
+        'predictive': s(c['muted'], 'italic'), 'preproc': s(c['accent']),
+        'primary': s(c['foreground']), 'property': s(r['tag']),
+        'punctuation': s(r['special']), 'punctuation.bracket': s(r['special']),
+        'punctuation.delimiter': s(r['special']), 'punctuation.list_marker': s(r['special']),
+        'punctuation.special': s(r['special']), 'string': s(c['bright_green']),
+        'string.escape': s(r['special']), 'string.regex': s(c['bright_cyan']),
+        'string.special': s(r['special']), 'string.special.symbol': s(c['bright_magenta']),
+        'tag': s(c['orange']), 'text.literal': s(c['bright_green']),
+        'title': s(c['orange']), 'type': s(c['bright_blue']),
+        'variable': s(c['foreground']), 'variable.special': s(c['bright_yellow']),
+        'variant': s(c['bright_blue']),
+    }
+
+
+def main(out):
+    g = runpy.run_path(os.path.join(HERE, '..', 'generate'), run_name='tetra_gen')
+    themes = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for variant in ('dark', 'mirage', 'light'):
+            c, mode = g['theme_palette'](variant)
+            r = g['roles'](c)
+            subprocess.run([OMAZED, os.path.join(THEMES, f'tetra-{variant}', 'colors.toml'), tmp, OMAZED_TEMPLATE, mode],
+                           check=True, stdout=subprocess.DEVNULL)
+            theme = json.load(open(os.path.join(tmp, 'omazed.json')))['themes'][0]
+            theme['name'] = f'Tetra {variant.capitalize()}'
+            st = theme['style']
+            st['syntax'] = syntax(c, r)
+            for key, role in (('created', 'vcs_added'), ('modified', 'vcs_modified'), ('deleted', 'vcs_removed'),
+                              ('version_control.added', 'vcs_added'), ('version_control.modified', 'vcs_modified'),
+                              ('version_control.deleted', 'vcs_removed'), ('error', 'error')):
+                st[key] = r[role]
+            themes.append(theme)
+    family = {'$schema': 'https://zed.dev/schema/themes/v0.2.0.json', 'name': 'Tetra', 'author': 'Tetra generator',
+              'themes': themes}
+    with open(out, 'w') as f:
+        json.dump(family, f, indent=2)
+        f.write('\n')
+    print('wrote', out)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1].startswith('-')):
+        sys.exit(__doc__)
+    main(sys.argv[1] if len(sys.argv) == 2 else os.path.expanduser('~/.config/zed/themes/tetra.json'))
