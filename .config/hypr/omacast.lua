@@ -10,3 +10,5 @@ hl.define_submap("omacast", function()
 end)
 -- Blur behind the launcher; it only shows under Omarchy's Glassy windows.
 hl.layer_rule({ match = { namespace = "^omacast$" }, blur = true, ignore_alpha = 0.3 })
+-- Omarchy's own clipboard plugin is disabled, so its key opens omacast's history.
+o.rebind("SUPER + CTRL + V", "omacast clipboard history", hl.dsp.global("omacast:clipboard"), { submap_universal = true })

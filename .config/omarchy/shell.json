@@ -100,7 +100,8 @@
     }
   ],
   "disabledPlugins": [
-    "omarchy.lock"
+    "omarchy.lock",
+    "omarchy.clipboard"
   ],
   "cloneSourceRestores": [
     "tetra.lock"
